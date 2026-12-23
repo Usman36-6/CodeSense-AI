@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+scikit-learn
+matplotlib
+requests
+joblib
+huggingface_hub
+pyarrow
+pypdf
+
+
