@@ -284,8 +284,7 @@ def require_login():
                             else:
                                 st.success("Account created! Please login.")
 
-    st.markdown('<div class="footer">© 2026 CodeSense AI. All rights reserved.<br>'
-                'University student project · Error data: PyMETA by CircleCat (CC BY-NC 4.0)</div>',
+    st.markdown('<div class="footer">© 2026 CodeSense AI. All rights reserved</div>',
                 unsafe_allow_html=True)
     st.stop()
 
