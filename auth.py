@@ -251,12 +251,22 @@ if (!window.loginTilt && matchMedia('(hover: hover) and (prefers-reduced-motion:
 }
 </script>"""
 
-PANEL = ('<div class="panel">__LOGO__<div class="name">CodeSense AI</div>'
-         '<div class="big"><span class="type one">Understand the code</span><br>'
-         '<span class="type two">before you trust it.</span></div>'
-         '<pre>for step in ["Created by Usman", "Powered by AI", "Built for Learners"] print(step)</pre>'
-         '<div class="list">Simple English and Roman Urdu<br> Practice and quizzes<br Upload Your Book <br>
-         Track your progress</div></div>')
+PANEL = (
+    '<div class="panel">__LOGO__'
+    '<div class="name">CodeSense AI</div>'
+    '<div class="big">'
+    '<span class="type one">Understand the code</span><br>'
+    '<span class="type two">before you trust it.</span>'
+    '</div>'
+    '<pre>for step in ["Created by Usman", "Powered by AI", "Built for Learners"]:\n'
+    '    print(step)</pre>'
+    '<div class="list">'
+    'Simple English and Roman Urdu<br>'
+    'Practice and quizzes<br>'
+    'Upload Your Book<br>'
+    'Track your progress'
+    '</div></div>'
+)
 
 # extra styles for the two tabs
 TAB_CSS = """<style>
