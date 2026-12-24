@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import os
 import re
+import secrets
 import sqlite3
 import time
 
@@ -34,6 +35,8 @@ def database():
         db.execute("ALTER TABLE users ADD COLUMN last_login_at REAL")
     if "login_count" not in existing:
         db.execute("ALTER TABLE users ADD COLUMN login_count INTEGER DEFAULT 0")
+    if "recovery" not in existing:
+        db.execute("ALTER TABLE users ADD COLUMN recovery BLOB")
     db.execute("UPDATE users SET created_at = ? WHERE created_at IS NULL", (time.time(),))
     db.commit()
     return db
@@ -90,6 +93,38 @@ def check(name, password):
         return valid
     finally:
         db.close()
+
+
+def make_recovery_code(name):
+    """New recovery code for a user. Only its hash is saved."""
+    name, code = name.strip(), secrets.token_hex(6)
+    db = database()
+    try:
+        with db:
+            salt = db.execute("SELECT salt FROM users WHERE name = ? COLLATE BINARY", (name,)).fetchone()[0]
+            db.execute("UPDATE users SET recovery = ? WHERE name = ? COLLATE BINARY",
+                       (scramble(code, salt), name))
+        return code
+    finally:
+        db.close()
+
+
+def reset_password(name, code, new_password):
+    """Returns (error, new_code). The old code stops working after a reset."""
+    name = name.strip()
+    if len(new_password) < 8:
+        return "Password must be at least 8 characters.", None
+    db = database()
+    try:
+        row = db.execute("SELECT salt, recovery FROM users WHERE name = ? COLLATE BINARY", (name,)).fetchone()
+        if not row or not row[1] or not hmac.compare_digest(row[1], scramble(code.strip().lower(), row[0])):
+            return "Wrong username or recovery code.", None
+        with db:
+            db.execute("UPDATE users SET hash = ? WHERE name = ? COLLATE BINARY",
+                       (scramble(new_password, row[0]), name))
+    finally:
+        db.close()
+    return None, make_recovery_code(name)
 
 
 def get_all_users():
@@ -253,7 +288,7 @@ def require_login():
         with left, st.container(key="left"):
             st.title("CodeSense AI")
             st.subheader("Welcome Back")
-            tab_login, tab_signup = st.tabs(["Login", "Sign Up"])
+            tab_login, tab_signup, tab_forgot = st.tabs(["Login", "Sign Up", "Forgot Password"])
 
             with tab_login:
                 with st.form("login_form"):
@@ -283,8 +318,27 @@ def require_login():
                                 st.error(error)
                             else:
                                 st.success("Account created! Please login.")
+                                st.warning("Save this recovery code now. It is shown only once:")
+                                st.code(make_recovery_code(new_username))
 
-    st.markdown('<div class="footer">© 2026 CodeSense AI. All rights reserved</div>',
+            with tab_forgot:
+                with st.form("forgot_form"):
+                    who = st.text_input("Username", key="forgot_name")
+                    code = st.text_input("Recovery code", key="forgot_code")
+                    fresh = st.text_input("New password", type="password", key="forgot_new")
+                    again = st.text_input("Repeat new password", type="password", key="forgot_again")
+                    if st.form_submit_button("Reset password", width="stretch"):
+                        if fresh != again:
+                            st.error("Passwords do not match.")
+                        else:
+                            error, new_code = reset_password(who, code, fresh)
+                            if error:
+                                st.error(error)
+                            else:
+                                st.success("Password changed. Please login. Save your NEW recovery code:")
+                                st.code(new_code)
+
+    st.markdown('<div class="footer">© 2026 CodeSense AI. All rights reserved.</div>',
                 unsafe_allow_html=True)
     st.stop()
 
