@@ -338,7 +338,7 @@ def require_login():
                                 st.success("Password changed. Please login. Save your NEW recovery code:")
                                 st.code(new_code)
 
-    st.markdown('<div class="footer">© 2026 CodeSense AI. All rights reserved.</div>',
+    st.markdown('<div class="footer">© 2027 CodeSense AI. All rights reserved.</div>',
                 unsafe_allow_html=True)
     st.stop()
 
