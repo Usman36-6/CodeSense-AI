@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 import auth
+import visualizer
 import theme as theme_ui
 import book
 import history
@@ -470,7 +471,8 @@ with st.sidebar:
         "Quiz",
         "Dashboard",
         "Model Results",
-        "My Book"
+        "My Book",
+        "Code Visualizer"
     ]
 
     # Admin-only pages.
@@ -1526,6 +1528,9 @@ elif page == "My Book":
 # ==========================================
 # MODEL RESULTS PAGE - ADMIN ONLY
 # ==========================================
+
+elif page == "Code Visualizer":
+    visualizer.page()
 
 elif page == "Model Results":
 
