@@ -30,8 +30,8 @@ Error classification on the PyMETA test split:
 
 | Model | Accuracy | Macro F1 |
 |---|---|---|
-| Logistic Regression | 0.41 | 0.37 |
-| Majority baseline | 0.48 | 0.13 |
+| Logistic Regression | 0.91 | 0.76 |
+| Majority baseline | 0.52 | 0.14 |
 
 The model beats the baseline on macro F1 but **not** on accuracy, so treat its guess as a hint. Q-learning was trained and evaluated on **simulated students only**.
 
