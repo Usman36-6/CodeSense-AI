@@ -1,0 +1,48 @@
+{
+  "reinforcement_simulated": {
+    "training": {
+      "avg_reward": 8.139,
+      "completion_rate": 0.651,
+      "independent_success": 0.518
+    },
+    "evaluation": {
+      "fixed": {
+        "avg_reward": 3.679,
+        "completion_rate": 0.738,
+        "independent_success": 0.422
+      },
+      "rule": {
+        "avg_reward": 0.587,
+        "completion_rate": 0.545,
+        "independent_success": 0.132
+      },
+      "q": {
+        "avg_reward": 9.771,
+        "completion_rate": 0.614,
+        "independent_success": 0.545
+      }
+    }
+  },
+  "supervised": {
+    "logistic_regression": {
+      "accuracy": 0.9073909171861086,
+      "macro_f1": 0.760996679509661
+    },
+    "majority_baseline": {
+      "accuracy": 0.5164737310774711,
+      "macro_f1": 0.13623018203170875
+    },
+    "selected_parameters": {
+      "C": 10,
+      "class_weight": "balanced"
+    },
+    "validation_macro_f1": 0.3266,
+    "classes": [
+      "SyntaxError",
+      "NameError",
+      "TypeError",
+      "IndentationError",
+      "UnboundLocalError"
+    ]
+  }
+}
